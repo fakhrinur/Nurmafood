@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bebek",
+    "name": "Nasi Goreng Bebek",
+    "description": "Nasi goreng dengan suwiran bebek dan sambal khas.",
+    "price": 28000,
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80&fm=webp",
+    "alt": "Sepiring nasi goreng dengan lauk dan sambal"
+  },
+  {
+    "id": "kambing",
+    "name": "Nasi Goreng Kambing",
+    "description": "Nasi goreng dengan potongan kambing dan bumbu rempah.",
+    "price": 30000,
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80&fm=webp",
+    "alt": "Nasi goreng dengan potongan daging kambing dan acar"
+  },
+  {
+    "id": "seafood",
+    "name": "Nasi Goreng Seafood",
+    "description": "Nasi goreng dengan udang, cumi, dan ikan asin.",
+    "price": 32000,
+    "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80&fm=webp",
+    "alt": "Nasi goreng seafood dengan udang dan cumi"
+  },
+  {
+    "id": "sosis-bakso",
+    "name": "Nasi Goreng Sosis Bakso",
+    "description": "Nasi goreng dengan sosis, bakso, dan telur.",
+    "price": 25000,
+    "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80&fm=webp",
+    "alt": "Nasi goreng dengan sosis dan bakso"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "id": "telur", "name": "Telur Mata Sapi", "price": 5000 },
+  { "id": "ayam", "name": "Suwiran Ayam", "price": 8000 },
+  { "id": "sosis", "name": "Sosis Sapi", "price": 6000 },
+  { "id": "bakso", "name": "Bakso Sapi", "price": 6000 },
+  { "id": "kerupuk", "name": "Kerupuk Udang", "price": 3000 }
+]
