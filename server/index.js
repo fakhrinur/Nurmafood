@@ -4,6 +4,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
+  initDb,
   createOrder, listOrders,
   createReservation, listReservations,
   createReview, listReviews
@@ -18,25 +19,28 @@ const PORT = process.env.PORT || 8787
 app.use(cors())
 app.use(express.json())
 
+// Init DB tables on start
+initDb().catch((err) => console.error('Database init error:', err))
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, timestamp: new Date().toISOString() })
 })
 
 // Orders
-app.post('/api/orders', (req, res) => {
+app.post('/api/orders', async (req, res) => {
   try {
     const { customerName, items, total } = req.body
-    const order = createOrder({ customerName, items, total })
+    const order = await createOrder({ customerName, items, total })
     res.json({ success: true, order })
   } catch (err) {
     res.status(400).json({ success: false, error: err.message })
   }
 })
 
-app.get('/api/orders', (req, res) => {
+app.get('/api/orders', async (req, res) => {
   try {
-    const orders = listOrders()
+    const orders = await listOrders()
     res.json({ success: true, orders })
   } catch (err) {
     res.status(500).json({ success: false, error: err.message })
@@ -44,19 +48,19 @@ app.get('/api/orders', (req, res) => {
 })
 
 // Reservations
-app.post('/api/reservations', (req, res) => {
+app.post('/api/reservations', async (req, res) => {
   try {
     const { customerName, tableNumber, date, time, guests, notes } = req.body
-    const reservation = createReservation({ customerName, tableNumber, date, time, guests, notes })
+    const reservation = await createReservation({ customerName, tableNumber, date, time, guests, notes })
     res.json({ success: true, reservation })
   } catch (err) {
     res.status(400).json({ success: false, error: err.message })
   }
 })
 
-app.get('/api/reservations', (req, res) => {
+app.get('/api/reservations', async (req, res) => {
   try {
-    const reservations = listReservations()
+    const reservations = await listReservations()
     res.json({ success: true, reservations })
   } catch (err) {
     res.status(500).json({ success: false, error: err.message })
@@ -64,19 +68,19 @@ app.get('/api/reservations', (req, res) => {
 })
 
 // Reviews
-app.post('/api/reviews', (req, res) => {
+app.post('/api/reviews', async (req, res) => {
   try {
     const { customerName, rating, comment } = req.body
-    const review = createReview({ customerName, rating, comment })
+    const review = await createReview({ customerName, rating, comment })
     res.json({ success: true, review })
   } catch (err) {
     res.status(400).json({ success: false, error: err.message })
   }
 })
 
-app.get('/api/reviews', (req, res) => {
+app.get('/api/reviews', async (req, res) => {
   try {
-    const reviews = listReviews()
+    const reviews = await listReviews()
     res.json({ success: true, reviews })
   } catch (err) {
     res.status(500).json({ success: false, error: err.message })
