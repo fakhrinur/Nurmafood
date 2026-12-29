@@ -6,11 +6,18 @@ let pool = null
 
 function getPool() {
   if (pool) return pool
-  const connectionString = process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/nurma_food'
+
+  const connectionString =
+    process.env.DATABASE_URL ||
+    'postgres://postgres:postgres@localhost:5432/nurma_food'
+
   pool = new Pool({
     connectionString,
-    ssl: connectionString.includes('localhost') ? false : { rejectUnauthorized: false }
+    ssl: process.env.DB_SSL === 'true'
+      ? { rejectUnauthorized: false }
+      : false
   })
+
   return pool
 }
 
